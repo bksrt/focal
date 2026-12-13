@@ -1,2 +1,2 @@
 # focal
-reading app thingy
+reading app thingy made with codex
