@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6fc">
+<title>Focal · Speed reader</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="vendor/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/fflate.js"></script>
+<script defer src="import.js"></script>
+<script defer src="reader.js"></script>
+</head>
+<body>
+<header><nav>
+<div class="brand"><img src="mark.svg" alt="">Focal</div>
+<button id="keys" class="desktop" data-icon="keyboard" title="Keyboard shortcuts"></button>
+<button id="theme" data-icon="moon" title="Dark mode"></button>
+<span class="divider"></span>
+<button id="add" class="primary" data-icon="plus">Import text</button>
+</nav></header>
+<main>
+<section class="reader" aria-label="Speed reader">
+<div class="bar">
+<button id="library" title="Choose a reading"><span class="book" data-icon="book"></span><span id="title"></span><span data-icon="down"></span></button>
+<button id="settings" title="Reading settings" data-icon="settings"></button>
+<button id="focus" title="Focus mode" data-icon="expand"></button>
+</div>
+<button class="stage" id="stage" aria-label="Play or pause">
+<svg id="wave" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true"></svg>
+<span class="guide top"></span>
+<span id="word"><span id="start"></span><b id="pivot"></b><span id="end"></span></span>
+<span class="guide bottom"></span>
+</button>
+<div class="deck">
+<div class="status"><span id="position"></span><span data-icon="clock" id="remaining"></span></div>
+<input id="seek" type="range" min="0" max="1" value="0" aria-label="Reading position">
+<div class="controls">
+<div class="speed"><button id="slower" data-icon="minus" title="Decrease speed"></button><button id="rate" title="Change speed"><strong id="speed"></strong> WPM</button><button id="faster" data-icon="plus" title="Increase speed"></button></div>
+<div class="transport">
+<button id="back" title="Back 10 words" data-icon="rewind"></button>
+<button id="prev" title="Previous word" data-icon="prev"></button>
+<button id="play" class="primary" title="Play" data-icon="play"></button>
+<button id="next" title="Next word" data-icon="next"></button>
+<button id="forward" title="Forward 10 words" data-icon="forward"></button>
+</div>
+<label class="toggle" title="Linger on long words and punctuation">Smart pauses<input id="smart" type="checkbox" checked></label>
+</div></div>
+</section>
+<section class="context">
+<button id="contextBtn" aria-expanded="true" aria-controls="excerpt"><span data-icon="lines"></span>In context<span data-icon="down"></span></button>
+<div id="excerpt"></div>
+</section>
+<footer class="desktop"><span><kbd>Space</kbd> Play / pause</span><span><kbd>←</kbd><kbd>→</kbd> Step</span><span><kbd>↑</kbd><kbd>↓</kbd> Speed</span><span><kbd>F</kbd> Focus</span></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+<div class="bar"><h2 id="heading"></h2><button id="close" data-icon="close" title="Close"></button></div>
+<div id="importPane">
+<button id="drop"><span data-icon="upload"></span><strong>Choose a file or drop it here</strong><small>PDF, TXT, DOCX, EPUB, MD, HTML · up to 40 MB</small></button>
+<input id="file" hidden type="file" accept=".txt,.pdf,.docx,.md,.epub,.html,.htm,.markdown,.csv,.log">
+<label for="paste">Or paste your text</label>
+<textarea id="paste" rows="6" placeholder="Paste an article, notes, or that chapter you were supposed to read…"></textarea>
+<div class="row"><small id="count">Files stay on this device.</small><button class="primary" id="load">Load text</button></div>
+<p id="message" role="status"></p>
+</div>
+<div id="samples"></div>
+<div id="prefs">
+<label for="wpm">Reading speed <output id="wpmValue"></output></label>
+<input type="range" id="wpm" min="50" max="1200" step="25">
+<label for="size">Word size <output id="sizeValue"></output></label>
+<input type="range" id="size" min="60" max="140" step="5">
+<label class="toggle">Show focus guides<input id="guides" type="checkbox" checked></label>
+<label class="toggle">Show waves<input id="waves" type="checkbox" checked></label>
+<label class="toggle">Remember last reading<input id="save" type="checkbox"></label>
+<small id="saveHelp">Stores the text and your place in this browser. Turn off to clear.</small>
+</div>
+<div id="shortcuts">
+<p>Play or pause <kbd>Space</kbd></p><p>Step one word <kbd>← / →</kbd></p><p>Jump ten words <kbd>Shift + ← / →</kbd></p><p>Change speed <kbd>↑ / ↓</kbd></p><p>Restart <kbd>Home</kbd></p><p>Focus mode <kbd>F</kbd></p><p>Import text <kbd>I</kbd></p><p>Exit focus or close <kbd>Esc</kbd></p>
+</div>
+</dialog>
+</body></html>
